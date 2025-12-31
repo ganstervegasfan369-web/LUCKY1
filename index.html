@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lucky Numbers Generator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, #1b1b1b, #000);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.casino-box {
+    background: linear-gradient(145deg, #0f0f0f, #1a1a1a);
+    border: 2px solid gold;
+    border-radius: 20px;
+    padding: 25px;
+    width: 350px;
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.3);
+    text-align: center;
+}
+
+.title {
+    font-size: 26px;
+    font-weight: bold;
+    color: gold;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #ccc;
+    margin-bottom: 20px;
+}
+
+.numbers {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.number {
+    background: linear-gradient(145deg, #111, #222);
+    border: 1px solid gold;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #ffd700;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    flex: 1;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.generate {
+    background: linear-gradient(145deg, gold, #b8860b);
+    color: #000;
+}
+
+.generate:hover {
+    transform: scale(1.05);
+}
+
+.copy {
+    background: #222;
+    color: gold;
+    border: 1px solid gold;
+}
+
+.copy:hover {
+    background: gold;
+    color: #000;
+}
+
+.footer {
+    margin-top: 15px;
+    font-size: 12px;
+    color: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<div class="casino-box">
+    <div class="title">🎰 LUCKY NUMBERS 🎰</div>
+    <div class="subtitle">Luxury Random Generator</div>
+
+    <div class="numbers" id="numbers"></div>
+
+    <div class="buttons">
+        <button class="generate" onclick="generateNumbers()">GENERATE</button>
+        <button class="copy" onclick="copyNumbers()">COPY</button>
+    </div>
+
+    <div class="footer">Different numbers every click</div>
+</div>
+
+<script>
+function randomDigits() {
+    const digits = Math.floor(Math.random() * 5) + 1;
+    let min = Math.pow(10, digits - 1);
+    let max = Math.pow(10, digits) - 1;
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function generateNumbers() {
+    const container = document.getElementById("numbers");
+    container.innerHTML = "";
+    for (let i = 0; i < 10; i++) {
+        const div = document.createElement("div");
+        div.className = "number";
+        div.textContent = randomDigits();
+        container.appendChild(div);
+    }
+}
+
+function copyNumbers() {
+    const nums = [...document.querySelectorAll(".number")]
+        .map(n => n.textContent)
+        .join("  ");
+    navigator.clipboard.writeText("LUCKY NUMBERS: " + nums);
+    alert("Lucky numbers copied!");
+}
+
+// Auto-generate on load
+generateNumbers();
+</script>
+
+</body>
+  </html>
